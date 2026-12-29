@@ -92,7 +92,7 @@ export function DocsShell({ locale, page }: DocsShellProps) {
         h="68px"
       >
         <NextLink href={routePath("home", locale)} aria-label="VIBAST Labs">
-          <Box w="200px" ml="-5px">
+          <Box w="172px" ml="-5px">
             <VibastLabsLogo width="100%" />
           </Box>
         </NextLink>
@@ -143,7 +143,7 @@ export function DocsShell({ locale, page }: DocsShellProps) {
               borderColor="line"
             >
               <NextLink href={routePath("home", locale)} aria-label="VIBAST Labs">
-                <Box w="200px" ml="-5px">
+                <Box w="172px" ml="-5px">
                   <VibastLabsLogo width="100%" />
                 </Box>
               </NextLink>
@@ -184,7 +184,7 @@ export function DocsShell({ locale, page }: DocsShellProps) {
           <Flex align="center" h="84px" px={6} borderBottomWidth="1px" borderColor="line">
             <NextLink href={routePath("home", locale)} aria-label="VIBAST Labs">
               {/* 232px fills the 280px sidebar's content width; 260px would overflow it. */}
-              <Box w="232px" ml="-6px">
+              <Box w="200px" ml="-6px">
                 <VibastLabsLogo width="100%" />
               </Box>
             </NextLink>

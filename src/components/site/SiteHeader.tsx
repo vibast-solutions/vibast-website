@@ -54,9 +54,9 @@ export function SiteHeader({ locale }: { locale: Locale }) {
     >
       <PageContainer>
         <Flex align="center" justify="space-between" gap={3} h={{ base: "68px", md: "84px" }}>
-          {/* The mark has internal padding (10/386 of its width); shift it so the bars align with the text edge. */}
+          {/* The mark has internal padding (10/333 of its width); shift it so the bars align with the text edge. */}
           <NextLink href={routePath("home", locale)} aria-label={t.header.homeAria} onClick={close}>
-            <Box w={{ base: "180px", sm: "200px", md: "220px", xl: "260px" }} ml={{ base: "-5px", md: "-6px", xl: "-7px" }}>
+            <Box w={{ base: "155px", sm: "172px", md: "190px", xl: "224px" }} ml={{ base: "-5px", md: "-6px", xl: "-7px" }}>
               <VibastLabsLogo width="100%" />
             </Box>
           </NextLink>

@@ -60,7 +60,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           <SimpleGrid columns={{ base: 2, md: 4, lg: 6 }} gap={{ base: 7, md: 10 }}>
             <Stack gap={4} gridColumn={{ base: "1 / -1", lg: "span 2" }}>
               <NextLink href={routePath("home", locale)} aria-label={t.header.homeAria}>
-                <Box w={{ base: "200px", md: "220px", lg: "260px" }} ml={{ base: "-5px", md: "-6px", lg: "-7px" }}>
+                <Box w={{ base: "172px", md: "190px", lg: "224px" }} ml={{ base: "-5px", md: "-6px", lg: "-7px" }}>
                   <VibastLabsLogo variant="dark" width="100%" />
                 </Box>
               </NextLink>
