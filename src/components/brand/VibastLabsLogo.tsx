@@ -1,32 +1,30 @@
-import type { CSSProperties } from "react";
 import { brand } from "@/brand";
 
-// Inline copy of the official VIBAST Labs horizontal logo (light and on-dark).
-// Rendered inline (not via <img>) so the wordmark picks up the page's Manrope
-// web font; SVG presentation attributes can't resolve CSS variables, hence the
-// font family is set through `style`.
-const fontFamily: CSSProperties["fontFamily"] =
-  "var(--font-manrope), Manrope, 'Helvetica Neue', Arial, sans-serif";
-
+// Inline copy of the official VIBAST Labs logo, layout "horizontal, one line"
+// (light and on-dark). The letters are outlined paths, exactly as in the brand
+// file, so the logo looks the same before and after the web font loads.
 const variants = {
   light: {
     bars: [brand.lagoon, brand.teal, brand.ink],
     name: brand.ink,
-    divider: "#C5D6D3",
     labs: brand.teal,
   },
   dark: {
     bars: [brand.onDark.lagoon, brand.onDark.teal, brand.onDark.paper],
     name: brand.onDark.paper,
-    divider: "#3B5058",
     labs: brand.lagoon,
   },
 } as const;
 
+const NAME_PATH =
+  "M14.75 0L8.38 0L0.18-26L4.66-26L11.52-4.23L18.47-26L22.95-26L14.75 0M33.98 0L29.63 0L29.63-26L33.98-26L33.98 0M54.37 0L43.01 0L43.01-26L53.32-26Q55.95-26 57.64-24.94Q59.33-23.89 60.15-22.24Q60.97-20.60 60.97-18.85Q60.97-16.70 59.96-15.20Q59.31-14.26 58.39-13.70Q59.96-13.05 60.92-11.75Q62.18-9.98 62.18-7.73Q62.18-5.42 61.30-3.68Q60.41-1.95 58.67-0.98Q56.93 0 54.37 0M47.41-11.56L47.41-4.10L53.82-4.10Q54.96-4.10 55.86-4.56Q56.77-5.02 57.28-5.86Q57.80-6.70 57.80-7.85Q57.80-8.90 57.34-9.73Q56.89-10.56 56.03-11.06Q55.16-11.56 53.95-11.56L47.41-11.56M47.41-21.94L47.41-15.62L53.26-15.62Q54.20-15.62 54.94-15.98Q55.68-16.34 56.12-17.04Q56.55-17.75 56.55-18.78Q56.55-20.13 55.68-21.03Q54.82-21.94 53.26-21.94L47.41-21.94M72.08 0L67.60 0L75.80-26L82.17-26L90.37 0L85.89 0L84.10-5.63L73.85-5.63L72.08 0M75.13-9.70L82.80-9.70L78.94-21.79L75.13-9.70M106.13 0.54Q103.28 0.54 100.99-0.45Q98.71-1.44 97.24-3.30Q95.77-5.15 95.37-7.69L99.88-8.38Q100.46-6.07 102.26-4.80Q104.05-3.54 106.40-3.54Q107.79-3.54 109.02-3.97Q110.25-4.41 111.01-5.24Q111.78-6.07 111.78-7.28Q111.78-7.82 111.60-8.28Q111.42-8.74 111.07-9.10Q110.72-9.46 110.17-9.76Q109.62-10.06 108.89-10.27L102.18-12.26Q101.31-12.51 100.31-12.94Q99.31-13.36 98.41-14.11Q97.52-14.86 96.95-16.02Q96.38-17.19 96.38-18.90Q96.38-21.41 97.65-23.12Q98.93-24.83 101.08-25.68Q103.24-26.52 105.88-26.51Q108.55-26.49 110.64-25.59Q112.74-24.70 114.15-23Q115.56-21.31 116.13-18.90L111.46-18.09Q111.17-19.46 110.35-20.43Q109.53-21.40 108.34-21.90Q107.16-22.41 105.82-22.44Q104.52-22.46 103.41-22.05Q102.30-21.65 101.63-20.89Q100.95-20.13 100.95-19.12Q100.95-18.16 101.53-17.56Q102.10-16.95 102.96-16.60Q103.82-16.25 104.70-16.02L109.36-14.72Q110.32-14.46 111.51-14.03Q112.70-13.60 113.80-12.82Q114.91-12.04 115.62-10.78Q116.33-9.52 116.33-7.57Q116.33-5.54 115.49-4.02Q114.65-2.49 113.23-1.48Q111.80-0.47 109.97 0.04Q108.13 0.54 106.13 0.54M134.46 0L130.11 0L130.11-21.92L121.69-21.92L121.69-26L142.87-26L142.87-21.92L134.46-21.92";
+const LABS_PATH =
+  "M18.16 0L2.89 0L2.89-26L6.10-26L6.10-3.05L18.16-3.05L18.16 0M26.38 0L23.04 0L31.74-26L36.22-26L44.92 0L41.58 0L39.52-6.08L28.42-6.08L26.38 0M29.43-9.10L38.51-9.10L33.94-22.62L29.43-9.10M62.82 0L51.78 0L51.78-26L61.91-26Q64.24-26 65.89-25.04Q67.55-24.09 68.42-22.52Q69.30-20.96 69.30-19.16Q69.30-17.04 68.21-15.46Q67.49-14.39 66.41-13.76Q68.11-13.05 69.15-11.70Q70.54-9.91 70.54-7.44Q70.54-5.16 69.61-3.50Q68.68-1.84 66.94-0.92Q65.20 0 62.82 0M55.03-12.12L55.03-3.07L62.20-3.07Q63.65-3.07 64.78-3.60Q65.92-4.13 66.58-5.11Q67.24-6.08 67.24-7.46Q67.24-8.78 66.65-9.82Q66.07-10.87 65.01-11.49Q63.95-12.12 62.56-12.12L55.03-12.12M55.03-22.97L55.03-15.15L61.88-15.15Q63.03-15.15 63.96-15.65Q64.89-16.14 65.44-17.04Q65.99-17.95 65.99-19.16Q65.99-20.84 64.86-21.90Q63.72-22.97 61.88-22.97L55.03-22.97M86.97 0.54Q84.21 0.54 82-0.40Q79.79-1.34 78.35-3.08Q76.92-4.82 76.48-7.20L79.81-7.73Q80.44-5.27 82.43-3.89Q84.43-2.51 87.14-2.51Q88.89-2.51 90.30-3.06Q91.72-3.61 92.55-4.64Q93.38-5.67 93.38-7.08Q93.38-7.94 93.09-8.57Q92.79-9.19 92.27-9.63Q91.76-10.08 91.11-10.38Q90.46-10.69 89.75-10.89L83.13-12.86Q82.04-13.18 81.03-13.68Q80.02-14.17 79.23-14.92Q78.43-15.67 77.96-16.73Q77.49-17.78 77.49-19.23Q77.49-21.54 78.70-23.17Q79.90-24.81 81.95-25.68Q84.01-26.54 86.59-26.52Q89.21-26.51 91.28-25.59Q93.35-24.68 94.71-22.98Q96.07-21.29 96.54-18.92L93.13-18.33Q92.86-19.92 91.93-21.06Q91-22.21 89.61-22.83Q88.22-23.45 86.56-23.47Q84.97-23.49 83.69-22.97Q82.41-22.44 81.65-21.51Q80.89-20.58 80.89-19.37Q80.89-18.18 81.58-17.45Q82.26-16.72 83.26-16.30Q84.27-15.87 85.22-15.60L90.17-14.17Q91.02-13.94 92.13-13.52Q93.24-13.11 94.29-12.36Q95.33-11.61 96.02-10.37Q96.71-9.14 96.71-7.26Q96.71-5.38 95.96-3.92Q95.21-2.46 93.87-1.47Q92.53-0.49 90.77 0.03Q89 0.54 86.97 0.54";
+
 type VibastLabsLogoProps = {
   /** `light` for light backgrounds, `dark` for Ink/dark backgrounds. */
   variant?: keyof typeof variants;
-  /** Rendered width; height follows the 386:64 aspect ratio. */
+  /** Rendered width; height follows the 332.63:60 aspect ratio. */
   width?: number | string;
   title?: string;
 };
@@ -40,41 +38,24 @@ export function VibastLabsLogo({
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 386 64"
+      viewBox="0 0 332.63 60"
       role="img"
       aria-label={title}
       width={width}
       style={{ display: "block", height: "auto" }}
     >
       <title>{title}</title>
-      <rect x="10" y="12" width="44" height="10" rx="5" fill={c.bars[0]} />
-      <rect x="17" y="27" width="30" height="10" rx="5" fill={c.bars[1]} />
-      <rect x="24" y="42" width="16" height="10" rx="5" fill={c.bars[2]} />
-      <text
-        x="82"
-        y="45.5"
-        style={{ fontFamily }}
-        fontSize="38"
-        fontWeight="700"
-        fill={c.name}
-        textLength="168"
-        lengthAdjust="spacing"
-      >
-        VIBAST
-      </text>
-      <rect x="263" y="18" width="1.5" height="28" fill={c.divider} />
-      <text
-        x="278"
-        y="45.5"
-        style={{ fontFamily }}
-        fontSize="38"
-        fontWeight="500"
-        fill={c.labs}
-        textLength="106"
-        lengthAdjust="spacing"
-      >
-        LABS
-      </text>
+      <g transform="translate(10 10)">
+        <rect x="0" y="0" width="44" height="10" rx="5" fill={c.bars[0]} />
+        <rect x="7" y="15" width="30" height="10" rx="5" fill={c.bars[1]} />
+        <rect x="14" y="30" width="16" height="10" rx="5" fill={c.bars[2]} />
+        <g transform="translate(60 7)">
+          <path transform="translate(-0.18 26)" fill={c.name} d={NAME_PATH} />
+          <g transform="translate(158.81 0)">
+            <path transform="translate(-2.89 26)" fill={c.labs} d={LABS_PATH} />
+          </g>
+        </g>
+      </g>
     </svg>
   );
 }
